@@ -31,6 +31,8 @@ resource "aws_instance" "FCT" {
 }
 
 resource "aws_security_group" "my-sg" {
+    name = "terraform-vpc-sg"
+    vpc_id = aws_vpc.main-vpc.id
   ingress {
     from_port = 22
     to_port = 22
@@ -49,7 +51,5 @@ resource "aws_security_group" "my-sg" {
     protocol = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-  tags = {
-    name = "terraform-sg-today"
-  }
+  
 }
